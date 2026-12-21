@@ -53,9 +53,6 @@ Now start the app:
 uv run python app.py
 ```
 
-Open **<http://127.0.0.1:8000>** in your browser. If you see the planner with a
-green *API connected* dot at the bottom of the sidebar, you're ready to go.
-
 ## 🎈 Usage <a name="usage"></a>
 
 ### Planning a trip
