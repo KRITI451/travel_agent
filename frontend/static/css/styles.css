@@ -980,113 +980,248 @@ svg { width: 1em; height: 1em; display: block; }
 .composer-wrap.is-locked { opacity: .5; pointer-events: none; }
 
 /* ============================================================
-   Flat, human-made look: overrides only. Keep this at the very
-   bottom of styles.css so it wins over everything above.
+   Vayora-Inspired Sunset Travel UI
+   Twilight indigo-rose backdrop, opaque pinkish-white cards,
+   soft rose-tinted shadows, and warm cream pill CTAs.
    ============================================================ */
 
 :root {
-  --bg: #faf8f5;
-  --bg-solid: #faf8f5;
-  --surface: #ffffff;
-  --surface-solid: #ffffff;
-  --surface-2: #f3f0eb;
+  --bg: #faf1f3;
+  --bg-solid: #faf1f3;
+  --surface: #fff9fa;
+  --surface-solid: #fff9fa;
+  --surface-2: #f7e6ea;
   --elevated: #ffffff;
 
-  --text: #22201d;
-  --text-soft: #55514b;
-  --text-muted: #8a857d;
+  --text: #1c172b;
+  --text-soft: #433b56;
+  --text-muted: #766c88;
 
-  --border: #e4dfd7;
-  --border-strong: #cfc8bd;
+  --border: rgba(140, 75, 98, 0.14);
+  --border-strong: rgba(140, 75, 98, 0.28);
 
-  --accent: #b4532a;
-  --accent-2: #b4532a;
-  --accent-soft: #f6e9e1;
-  --accent-text: #8f3f1d;
-  --on-accent: #ffffff;
+  --accent: #271f42;
+  --accent-2: #d9777f;
+  --accent-soft: rgba(217, 119, 127, 0.14);
+  --accent-text: #9e3d4c;
+  --on-accent: #fff8f6;
+  --gold: #d9777f;
+  --gold-soft: rgba(217, 119, 127, 0.14);
 
-  --shadow-sm: none;
-  --shadow-md: 0 1px 2px rgba(34, 32, 29, .06);
-  --shadow-lg: 0 6px 20px rgba(34, 32, 29, .12);
+  --shadow-sm: 0 2px 8px rgba(105, 52, 74, 0.08);
+  --shadow-md: 0 10px 28px rgba(105, 52, 74, 0.11), 0 2px 8px rgba(217, 119, 127, 0.10);
+  --shadow-lg: 0 20px 48px rgba(60, 28, 48, 0.18);
 
-  --radius-sm: 4px;
-  --radius: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
-
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 [data-theme="dark"] {
-  --bg: #17181b;
-  --bg-solid: #17181b;
-  --surface: #1f2125;
-  --surface-solid: #1f2125;
-  --surface-2: #26282d;
-  --elevated: #26282d;
+  --bg: linear-gradient(155deg, #161834 0%, #2b2147 45%, #5b2e4c 80%, #8b4754 100%);
+  --bg-solid: #1a1a38;
+  --surface: #fdf3f5;
+  --surface-solid: #fdf3f5;
+  --surface-2: #f6e2e7;
+  --elevated: #fff9fa;
 
-  --text: #ebe8e3;
-  --text-soft: #b5b0a8;
-  --text-muted: #837e76;
+  --text: #1c172b;
+  --text-soft: #433b56;
+  --text-muted: #766c88;
 
-  --border: #2f3237;
-  --border-strong: #42464d;
+  --border: rgba(255, 224, 232, 0.55);
+  --border-strong: rgba(226, 152, 172, 0.78);
 
-  --accent: #e08a5f;
-  --accent-2: #e08a5f;
-  --accent-soft: #33261f;
-  --accent-text: #f0a47f;
-  --on-accent: #1a0f08;
+  --accent: #fde8da;
+  --accent-2: #e2857b;
+  --accent-soft: rgba(226, 133, 123, 0.18);
+  --accent-text: #9e3d4c;
+  --on-accent: #1c172b;
+  --gold: #c85a6a;
+  --gold-soft: rgba(226, 133, 123, 0.18);
 
-  --shadow-md: none;
-  --shadow-lg: 0 6px 20px rgba(0, 0, 0, .45);
+  --shadow-sm: 0 4px 14px rgba(14, 10, 28, 0.22);
+  --shadow-md: 0 12px 32px rgba(14, 10, 28, 0.30), 0 4px 14px rgba(244, 162, 178, 0.18);
+  --shadow-lg: 0 22px 52px rgba(10, 8, 22, 0.48);
 }
 
-/* no glowing blobs or grid */
+/* no floating 3D blobs */
 .aurora { display: none; }
 
-/* no frosted glass: solid surfaces */
+body {
+  background: var(--bg);
+  background-attachment: fixed;
+}
+
+/* crisp opaque pinkish-whitish surfaces with soft rose shadows */
 .topbar, .composer-wrap, .suggestion, .card, .toast, .modal-scrim {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.topbar { background: var(--bg); }
-.composer-wrap { background: var(--bg); }
+.topbar {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 230, 236, 0.14);
+}
+.composer-wrap {
+  background: transparent;
+  border-top: 0;
+  padding-top: 8px;
+}
+[data-theme="dark"] .brand,
+[data-theme="dark"] .topbar .icon-btn,
+[data-theme="dark"] .topbar .btn-soft {
+  color: #fff7f5;
+}
+[data-theme="dark"] .topbar .icon-btn:hover,
+[data-theme="dark"] .topbar .btn-soft {
+  background: rgba(253, 243, 245, 0.14);
+  border-color: rgba(255, 230, 236, 0.25);
+}
+[data-theme="dark"] .status {
+  background: rgba(253, 243, 245, 0.94);
+  color: #1c172b;
+  box-shadow: var(--shadow-sm);
+}
 
-/* brand: plain mark, no "AI" tag */
-.brand-mark { background: var(--accent); color: var(--on-accent); border-radius: 6px; box-shadow: none; }
+.composer, .builder, .card, .suggestion, .gate, .modal {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+.composer:focus-within {
+  border-color: var(--accent-2);
+  box-shadow: var(--shadow-lg);
+}
+
+/* brand: warm cream pill mark */
+.brand-mark {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s var(--ease-out);
+}
+.brand:hover .brand-mark { transform: translateY(-1px); }
 .brand-text em { display: none; }
 
-/* hero: left aligned, serif heading, no gradient text */
+/* hero: editorial serif headline on twilight backdrop */
+@keyframes ui-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .hero { text-align: left; animation: none; padding-top: 7vh; }
 .hero h2 {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(28px, 4vw, 40px);
-  letter-spacing: -0.01em;
+  font-size: clamp(32px, 4.4vw, 48px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text);
+  animation: ui-enter .4s var(--ease-out) both;
 }
-.grad { background: none; color: var(--accent); -webkit-text-fill-color: currentColor; }
-.hero-sub { margin-left: 0; max-width: 520px; }
+[data-theme="dark"] .hero h2 { color: #fff8f6; }
+[data-theme="dark"] .hero-sub { color: rgba(255, 242, 240, 0.82); }
+.grad {
+  background: none;
+  color: var(--accent);
+  -webkit-text-fill-color: currentColor;
+}
+.hero-sub {
+  margin-left: 0;
+  max-width: 500px;
+  color: var(--text-muted);
+  animation: ui-enter .4s var(--ease-out) .06s both;
+}
+.suggestions {
+  animation: ui-enter .4s var(--ease-out) .12s both;
+}
 
-/* suggestion cards: simple bordered rows, no emoji, no lift */
+/* suggestion cards: opaque pinkish-white boxes with soft shadow */
 .suggestion-emoji { display: none; }
-.suggestion { background: var(--surface); }
-.suggestion:hover { transform: none; box-shadow: none; border-color: var(--accent); }
+.suggestion {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  position: relative;
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), background-color .2s var(--ease-out);
+}
+.suggestion::after {
+  content: "→";
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 14px;
+  opacity: 0.7;
+  transition: transform .2s var(--ease-out), opacity .2s ease, color .2s ease;
+}
+.suggestion:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: var(--elevated);
+}
+.suggestion:hover::after {
+  transform: translateX(3px);
+  opacity: 1;
+  color: var(--accent-text);
+}
+.suggestion:active { transform: translateY(0); }
 
-/* solid accent instead of gradients and glows */
-.bubble-user { background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: 450; }
+/* warm cream pill CTAs & opaque pinkish-white user/result cards */
+.bubble-user {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 500;
+}
 .card-avatar { background: var(--accent); color: var(--on-accent); }
-.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: none; }
-.progress-fill { background: var(--accent); }
-::selection { background: var(--accent); color: var(--on-accent); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 99px;
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+  transition: transform .18s var(--ease-out), box-shadow .18s var(--ease-out), filter .18s ease;
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-md); filter: brightness(1.03); }
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+.send-btn { border-radius: 10px; }
+.btn-soft, .btn-ghost, .icon-btn, .chip {
+  transition: transform .16s var(--ease-out), border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+.chip:hover, .icon-btn:hover { border-color: var(--border-strong); }
+.chip.is-active, .tab.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent-2);
+}
+.progress-fill { background: var(--accent-2); transition: width .35s var(--ease-out); }
+::selection { background: var(--accent-2); color: #fff8f6; }
+
+/* crisp panel & message transitions */
+.msg { animation: ui-enter .28s var(--ease-out) both; }
+.card-body { animation: fade .2s var(--ease-out) both; line-height: 1.68; }
+.builder:not([hidden]) { animation: ui-enter .22s var(--ease-out) both; }
+
 /* ---------- settings modal: fix off-screen position on mobile ---------- */
 
 /* Fade only. Do not animate transform, or the centring is lost. */
 @keyframes modal-in { from { opacity: 0; } to { opacity: 1; } }
 
 .modal {
-  animation: modal-in .18s ease both;
+  animation: modal-in .18s var(--ease-out) both;
   max-height: calc(100dvh - 32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (max-width: 560px) {
