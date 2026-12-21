@@ -18,7 +18,6 @@ load_dotenv()
 os.environ["SSL_CERT_FILE"] = certifi.where()
 os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
 
-
 # =========================
 # Paths
 # =========================
@@ -85,7 +84,7 @@ CACHE_TTL_HOTELS = int(os.getenv("CACHE_TTL_HOTELS", str(6 * 3600)))
 CACHE_TTL_WEATHER = int(os.getenv("CACHE_TTL_WEATHER", str(10 * 60)))
 CACHE_TTL_FORECAST = int(os.getenv("CACHE_TTL_FORECAST", str(3600)))
 CACHE_TTL_DESTINATION = int(os.getenv("CACHE_TTL_DESTINATION", str(24 * 3600)))
-
+HOTEL_DATA_CHAR_LIMIT = int(os.getenv("HOTEL_DATA_CHAR_LIMIT", "3000"))
 
 # =========================
 # Cross-origin / cookies
