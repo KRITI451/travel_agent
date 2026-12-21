@@ -6,6 +6,10 @@ from src.config.session import require
 from src.graph.graph import get_travel_graph
 from src.graph.state import initial_state
 
+# How much of the earlier request to carry into a follow-up. Kept small so the
+# prompts stay under Groq's free-tier tokens-per-minute limit.
+MAX_HISTORY_CHARS = 1200
+
 
 def run_travel_agent(user_input: str, thread_id: str | None = None) -> dict:
     # Check everything up front so the caller learns about every missing key
@@ -21,8 +25,27 @@ def run_travel_agent(user_input: str, thread_id: str | None = None) -> dict:
         }
     }
 
-    result = get_travel_graph().invoke(
-        initial_state(user_input),
+    graph = get_travel_graph()
+
+    # If this thread already has a saved trip, pull the earlier request so a
+    # follow-up like "make it cheaper" still knows the destination and dates.
+    previous_query = ""
+    try:
+        snapshot = graph.get_state(config)
+        previous_query = (snapshot.values or {}).get("user_query", "")
+    except Exception:
+        previous_query = ""
+
+    if previous_query:
+        combined_query = (
+            f"{previous_query[:MAX_HISTORY_CHARS]}\n\n"
+            f"Follow-up from the user: {user_input}"
+        )
+    else:
+        combined_query = user_input
+
+    result = graph.invoke(
+        initial_state(combined_query),
         config=config,
     )
 
@@ -48,3 +71,7 @@ if __name__ == "__main__":
 
     output = run_travel_agent(user_query, thread_id="test_thread_001")
     print(output["answer"])
+
+    # Follow-up on the same thread to test that context is kept.
+    follow_up = run_travel_agent("Make it cheaper", thread_id="test_thread_001")
+    print(follow_up["answer"])

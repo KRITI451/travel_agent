@@ -978,3 +978,146 @@ svg { width: 1em; height: 1em; display: block; }
 
 /* the composer is inert until at least one live API is configured */
 .composer-wrap.is-locked { opacity: .5; pointer-events: none; }
+
+/* ============================================================
+   Flat, human-made look: overrides only. Keep this at the very
+   bottom of styles.css so it wins over everything above.
+   ============================================================ */
+
+:root {
+  --bg: #faf8f5;
+  --bg-solid: #faf8f5;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #f3f0eb;
+  --elevated: #ffffff;
+
+  --text: #22201d;
+  --text-soft: #55514b;
+  --text-muted: #8a857d;
+
+  --border: #e4dfd7;
+  --border-strong: #cfc8bd;
+
+  --accent: #b4532a;
+  --accent-2: #b4532a;
+  --accent-soft: #f6e9e1;
+  --accent-text: #8f3f1d;
+  --on-accent: #ffffff;
+
+  --shadow-sm: none;
+  --shadow-md: 0 1px 2px rgba(34, 32, 29, .06);
+  --shadow-lg: 0 6px 20px rgba(34, 32, 29, .12);
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+[data-theme="dark"] {
+  --bg: #17181b;
+  --bg-solid: #17181b;
+  --surface: #1f2125;
+  --surface-solid: #1f2125;
+  --surface-2: #26282d;
+  --elevated: #26282d;
+
+  --text: #ebe8e3;
+  --text-soft: #b5b0a8;
+  --text-muted: #837e76;
+
+  --border: #2f3237;
+  --border-strong: #42464d;
+
+  --accent: #e08a5f;
+  --accent-2: #e08a5f;
+  --accent-soft: #33261f;
+  --accent-text: #f0a47f;
+  --on-accent: #1a0f08;
+
+  --shadow-md: none;
+  --shadow-lg: 0 6px 20px rgba(0, 0, 0, .45);
+}
+
+/* no glowing blobs or grid */
+.aurora { display: none; }
+
+/* no frosted glass: solid surfaces */
+.topbar, .composer-wrap, .suggestion, .card, .toast, .modal-scrim {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.topbar { background: var(--bg); }
+.composer-wrap { background: var(--bg); }
+
+/* brand: plain mark, no "AI" tag */
+.brand-mark { background: var(--accent); color: var(--on-accent); border-radius: 6px; box-shadow: none; }
+.brand-text em { display: none; }
+
+/* hero: left aligned, serif heading, no gradient text */
+.hero { text-align: left; animation: none; padding-top: 7vh; }
+.hero h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.01em;
+}
+.grad { background: none; color: var(--accent); -webkit-text-fill-color: currentColor; }
+.hero-sub { margin-left: 0; max-width: 520px; }
+
+/* suggestion cards: simple bordered rows, no emoji, no lift */
+.suggestion-emoji { display: none; }
+.suggestion { background: var(--surface); }
+.suggestion:hover { transform: none; box-shadow: none; border-color: var(--accent); }
+
+/* solid accent instead of gradients and glows */
+.bubble-user { background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: 450; }
+.card-avatar { background: var(--accent); color: var(--on-accent); }
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.progress-fill { background: var(--accent); }
+::selection { background: var(--accent); color: var(--on-accent); }
+/* ---------- settings modal: fix off-screen position on mobile ---------- */
+
+/* Fade only. Do not animate transform, or the centring is lost. */
+@keyframes modal-in { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  animation: modal-in .18s ease both;
+  max-height: calc(100dvh - 32px);
+}
+
+@media (max-width: 560px) {
+  /* bottom sheet on phones */
+  .modal {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 90dvh;
+    transform: none;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 0;
+  }
+
+  .modal-head { padding: 16px 16px 12px; }
+  .modal-body { padding: 14px 16px; }
+
+  .modal-foot {
+    flex-direction: column-reverse;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .modal-foot .btn { width: 100%; justify-content: center; }
+
+  /* 16px stops iOS Safari zooming the page when you tap an input */
+  .cred-input { font-size: 16px; }
+  .cred-field { flex-wrap: wrap; }
+}
+
+/* same zoom fix for the main chat box on phones */
+@media (max-width: 560px) {
+  .composer textarea, .field input { font-size: 16px; }
+}

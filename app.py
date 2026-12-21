@@ -228,6 +228,24 @@ async def travel_planner(request: Request, request_data: TravelRequest):
                 "missing": e.missing,
             }
         )
+    except Exception as e:
+        status = getattr(e, "status_code", None)
+        if status in (413, 429):
+            return JSONResponse(
+                status_code=429,
+                content={
+                    "success": False,
+                    "error": "The AI service is busy or the request was too large. "
+                    "Please wait a minute and try again."
+                }
+        )
+
+        print("ERROR:", e)
+        traceback.print_exc()
+        return JSONResponse(
+            status_code=500,
+            content={"success": False, "error": "Something went wrong while planning your trip."}
+        )
 
     except Exception as e:
         print("ERROR:", e)
@@ -238,8 +256,8 @@ async def travel_planner(request: Request, request_data: TravelRequest):
             content={
                 "success": False,
                 "error": str(e)
-            }
-        )
+    }
+    )
 
 
 
